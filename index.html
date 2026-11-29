@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Матери! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background-color: #fff0f5;
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Секция 1: Главный экран --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 50%, #ffe4e1 100%);
+            position: relative;
+            padding: 20px;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+            user-select: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 5rem;
+            color: #d6336c;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            color: #8b3a62;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            font-size: 2rem;
+            color: #d6336c;
+            animation: bounce 2s infinite;
+            z-index: 2;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Секция 2: Признание --- */
+        .confession {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .confession h2 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3rem;
+            color: #d6336c;
+            margin-bottom: 40px;
+        }
+
+        .confession-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff0f5;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.1);
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .confession-card::before {
+            content: '“';
+            font-family: 'Marck Script', cursive;
+            font-size: 8rem;
+            color: #ffb6c1;
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            opacity: 0.5;
+        }
+
+        .confession-card p { margin-bottom: 20px; }
+
+        /* --- Секция 3: Галерея --- */
+        .gallery {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3rem;
+            color: #d6336c;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(214, 51, 108, 0.2);
+        }
+
+        .gallery-icon { font-size: 3rem; margin-bottom: 20px; }
+
+        .gallery-item h3 {
+            font-size: 1.3rem;
+            color: #d6336c;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item p { font-size: 1rem; color: #666; }
+
+        /* --- Секция 4: Сюрприз --- */
+        .surprise {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffe4e1 0%, #ffb6c1 100%);
+        }
+
+        .surprise h2 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3rem;
+            color: #d6336c;
+            margin-bottom: 30px;
+        }
+
+        .surprise-btn {
+            background-color: #d6336c;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Comfortaa', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 51, 108, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .surprise-btn:hover {
+            background-color: #b02a54;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(214, 51, 108, 0.6);
+        }
+
+        /* Увеличенный бокс с хаотично разбросанными фото */
+        .photo-box {
+            display: none;
+            position: relative;
+            margin: 50px auto 0;
+            max-width: 1300px;
+            width: 95%;
+            height: 900px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(214, 51, 108, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+            overflow: hidden;
+        }
+
+        .photo-box h3 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2.5rem;
+            color: #d6336c;
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .photo-box img {
+            position: absolute;
+            width: 340px;
+            height: 420px;
+            object-fit: cover;
+            border: 10px solid #fff;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(214, 51, 108, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, z-index 0s;
+            cursor: pointer;
+        }
+
+        .photo-box img:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 0 25px 50px rgba(214, 51, 108, 0.7);
+            z-index: 20;
+        }
+
+        .photo-box img:nth-of-type(1) { top: 100px;  left: 3%;   transform: rotate(-9deg); }
+        .photo-box img:nth-of-type(2) { top: 60px;   right: 4%;  transform: rotate(7deg);  }
+        .photo-box img:nth-of-type(3) { top: 380px;  left: 22%;  transform: rotate(4deg);  }
+        .photo-box img:nth-of-type(4) { top: 420px;  right: 8%;  transform: rotate(-6deg); }
+        .photo-box img:nth-of-type(5) { top: 200px;  left: 42%;  transform: rotate(-3deg); }
+
+        /* --- Подвал --- */
+        footer {
+            background-color: #d6336c;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 1024px) {
+            .photo-box { height: 750px; }
+            .photo-box img { width: 260px; height: 320px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .confession h2, .gallery h2, .surprise h2 { font-size: 2.5rem; }
+            .confession-card { padding: 30px 20px; }
+            .photo-box { height: 1100px; padding: 20px; }
+            .photo-box h3 { font-size: 2rem; }
+            .photo-box img { width: 200px; height: 250px; border-width: 6px; }
+
+            .photo-box img:nth-of-type(1) { top: 80px;  left: 2%; }
+            .photo-box img:nth-of-type(2) { top: 180px; right: 2%; }
+            .photo-box img:nth-of-type(3) { top: 400px; left: 5%; }
+            .photo-box img:nth-of-type(4) { top: 600px; right: 3%; }
+            .photo-box img:nth-of-type(5) { top: 800px; left: 25%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.8rem; }
+            .photo-box { height: 1000px; }
+            .photo-box img { width: 160px; height: 200px; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <h1>С Днем Матери!</h1>
+        <p>Самому любимому, доброму и дорогому человеку на свете.</p>
+        <a href="#confession" class="scroll-down">↓</a>
+    </section>
+
+    <!-- Признание в любви -->
+    <section id="confession" class="confession">
+        <h2 class="fade-in">Моей маме</h2>
+        <div class="confession-card fade-in">
+            <p>Спасибо тебе за каждый день, за каждую бессонную ночь, за твою бесконечную заботу и поддержку. Ты — мой самый верный друг, советчик и ангел-хранитель.</p>
+            <p>Твоя доброта освещает путь даже в самые тёмные времена, а твоя вера в меня придаёт силы двигаться вперёд.</p>
+            <p style="font-family: 'Marck Script', cursive; font-size: 1.8rem; color: #d6336c; margin-top: 20px;">Я тебя очень люблю! ❤️</p>
+        </div>
+    </section>
+
+    <!-- Что я ценю в маме -->
+    <section class="gallery">
+        <h2 class="fade-in">За что я тебя люблю</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">🤱</div>
+                <h3>Заботу</h3>
+                <p>Ты всегда чувствуешь, когда мне нужна поддержка или просто теплое слово.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">🍲</div>
+                <h3>Вкусные обеды</h3>
+                <p>Никто не готовит так вкусно, как ты. Это вкус детства и дома.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">🌟</div>
+                <h3>Мудрость</h3>
+                <p>Твои советы помогают мне принимать правильные решения и не сдаваться.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">💪</div>
+                <h3>Силу</h3>
+                <p>Ты научила меня быть сильным и никогда не опускать руки.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">🏡</div>
+                <h3>Уют</h3>
+                <p>С тобой всегда чувствуешь себя в безопасности, где бы я ни находился.</p>
+            </div>
+            <!-- 3 новых бокса -->
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">💖</div>
+                <h3>Доброту</h3>
+                <p>Твоё сердце открыто для всех, и ты всегда готова помочь тем, кто рядом.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">✨</div>
+                <h3>Терпение</h3>
+                <p>Ты умеешь слушать, понимать и прощать, даже когда это непросто.</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-icon">🌸</div>
+                <h3>Красоту</h3>
+                <p>Ты красива и снаружи, и внутри — твоя душа светится теплом и нежностью.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сюрприз с фото -->
+    <section class="surprise">
+        <h2 class="fade-in">Нажми на кнопку!</h2>
+        <button class="surprise-btn" id="surpriseBtn">Открыть сюрприз 🎁</button>
+
+        <div class="photo-box" id="photoBox">
+            <h3>Любимые моменты 💖</h3>
+            <img src="1.jpg" alt="Фото 1">
+            <img src="2.jpg" alt="Фото 2">
+            <img src="3.jpg" alt="Фото 3">
+            <img src="4.jpg" alt="Фото 4">
+            <img src="5.jpg" alt="Фото 5">
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>Сделано с любовью для самой лучшей мамы на свете © 2026</p>
+    </footer>
+
+    <script>
+        function createHearts() {
+            const hero = document.querySelector('.hero');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                hero.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const btn = document.getElementById('surpriseBtn');
+        const photoBox = document.getElementById('photoBox');
+
+        btn.addEventListener('click', () => {
+            if (photoBox.style.display === 'block') {
+                photoBox.style.display = 'none';
+                btn.textContent = 'Открыть сюрприз 🎁';
+            } else {
+                photoBox.style.display = 'block';
+                btn.textContent = 'Закрыть сюрприз ❌';
+                photoBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                for (let i = 0; i < 10; i++) createConfettiHeart();
+            }
+        });
+
+        function createConfettiHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '50vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'all 1.5s ease-out';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translate(${Math.random() * 200 - 100}px, -${Math.random() * 300 + 100}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => heart.remove(), 1500);
+        }
+    </script>
+</body>
+</html>
